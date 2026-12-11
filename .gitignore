@@ -1,0 +1,12 @@
+# Raw source data is not redistributed; see "Reproduce it" in README.md
+data/
+*.xls
+*.xlsx
+*.csv
+!results/*.csv
+
+# Power BI files hold a copy of the data and workspace connection details
+*.pbix
+
+.DS_Store
+Thumbs.db
