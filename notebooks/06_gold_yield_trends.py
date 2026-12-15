@@ -23,6 +23,7 @@ gold = gold \
     .withColumn("yield_kg_ha",  F.when(is_icrisat, F.col("yield")).otherwise(F.col("yield") * 1000)) \
     .drop("area", "production", "yield") \
     .filter(F.col("area_ha").isNotNull() | F.col("production_t").isNotNull() | F.col("yield_kg_ha").isNotNull()) \
+    .filter(~F.lower("district").rlike(r"(^|_| )total$")) \
     .withColumn("decade", (F.floor(F.col("year") / 10) * 10).cast("int")) \
     .withColumn("district_key", F.concat_ws(" | ", "state", "district"))
 
@@ -34,13 +35,42 @@ g.groupBy("source", "season").agg(
     F.count("*").alias("rows"), F.min("year").alias("from"), F.max("year").alias("to")
 ).orderBy("source", "season").show()
 
-print("Validation: ICRISAT vs DES Kharif rice, same district + same year (1997-2019)")
-r = g.filter((F.col("crop") == "rice") & F.col("year").between(1997, 2019) & (F.col("yield_kg_ha") > 0))
-i = r.filter("source = 'ICRISAT'").select("state", "district", "year", F.col("yield_kg_ha").alias("icrisat"))
-d = r.filter("source = 'DES' AND season = 'Kharif'").select("state", "district", "year", F.col("yield_kg_ha").alias("des_kharif"))
-i.join(d, ["state", "district", "year"]).agg(
-    F.count("*").alias("matched_rows"),
-    F.round(F.percentile_approx("icrisat", 0.5), 0).alias("icrisat_median"),
-    F.round(F.percentile_approx("des_kharif", 0.5), 0).alias("des_kharif_median"),
-    F.round(F.percentile_approx(F.try_divide(F.col("des_kharif"), F.col("icrisat")), 0.5), 2).alias("ratio")
-).show()
+# COMMAND ----------
+
+# Summary tables, printed as CSV for results/ in the repository.
+def emit(name, sdf):
+    print(f"===== results/{name} =====")
+    print(sdf.toPandas().to_csv(index=False))
+
+# Cross-source validation: ICRISAT vs DES Kharif rice, same district + same year
+# (1997-2019). Yield, area and production each carry a unit conversion, so all
+# three are checked. ICRISAT rice is annual and DES Kharif is one season, so
+# area and production can legitimately sit below 1.00 where rabi rice is grown;
+# yield should not.
+r = g.filter((F.col("crop") == "rice") & F.col("year").between(1997, 2019))
+i = r.filter("source = 'ICRISAT'").select("state", "district", "year", "yield_kg_ha", "area_ha", "production_t")
+d = r.filter("source = 'DES' AND season = 'Kharif'").select("state", "district", "year", "yield_kg_ha", "area_ha", "production_t")
+m = i.alias("i").join(d.alias("d"), ["state", "district", "year"])
+rows = []
+for metric in ["yield_kg_ha", "area_ha", "production_t"]:
+    mm = m.filter((F.col(f"i.{metric}") > 0) & (F.col(f"d.{metric}") > 0))
+    rows.append(mm.agg(
+        F.lit(metric).alias("metric"),
+        F.count("*").alias("matched_district_years"),
+        F.round(F.percentile_approx(f"i.{metric}", 0.5, 100000), 0).alias("icrisat_median"),
+        F.round(F.percentile_approx(f"d.{metric}", 0.5, 100000), 0).alias("des_kharif_median"),
+        F.round(F.percentile_approx(F.col(f"d.{metric}") / F.col(f"i.{metric}"), 0.5, 100000), 2).alias("median_ratio_des_to_icrisat")))
+emit("icrisat_des_validation.csv", rows[0].unionByName(rows[1]).unionByName(rows[2]))
+
+# Rice yield trend (DES, all seasons and Kharif only) and state weighted yield
+dr = g.filter((F.col("crop") == "rice") & (F.col("source") == "DES") & (F.col("yield_kg_ha") > 0))
+emit("rice_yield_by_decade_des.csv",
+     dr.groupBy("decade").agg(
+         F.round(F.percentile_approx("yield_kg_ha", 0.5, 100000), 0).alias("median_yield_all_seasons"),
+         F.round(F.percentile_approx(F.when(F.col("season") == "Kharif", F.col("yield_kg_ha")), 0.5, 100000), 0).alias("median_yield_kharif"),
+         F.count("*").alias("rows")).orderBy("decade"))
+emit("rice_weighted_yield_by_state_des.csv",
+     dr.filter((F.col("area_ha") > 0) & (F.col("production_t") > 0)).groupBy("state").agg(
+         F.round(F.sum("production_t"), 0).alias("production_t"),
+         F.round(F.sum("production_t") / F.sum("area_ha") * 1000, 0).alias("weighted_yield_kg_ha"))
+       .orderBy(F.desc("production_t")).limit(15))

@@ -1,0 +1,6 @@
+rain_order,rain_category,rows,median_yield_anomaly_pct,pct_rows_stressed
+1,Large Deficient,728,-25.2,62.9
+2,Deficient,39393,-0.5,36.3
+3,Normal,103956,4.0,0.0
+4,Excess,38916,4.6,0.0
+5,Large Excess,5495,2.1,0.0

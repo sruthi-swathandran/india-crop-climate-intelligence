@@ -1,0 +1,5 @@
+source,season,rows,districts,from_year,to_year
+DES,Autumn,5666,212,2000,2022
+DES,Kharif,116255,699,2000,2022
+DES,Winter,6865,205,2000,2022
+ICRISAT,Annual,59702,580,1997,2019

@@ -1,0 +1,143 @@
+state,rain_order,rain_category,rows,median_yield_anomaly_pct
+Andaman And Nicobar Islands,3,Normal,49,-5.1
+Andaman And Nicobar Islands,4,Excess,9,25.9
+Andhra Pradesh,1,Large Deficient,18,-31.4
+Andhra Pradesh,2,Deficient,1747,0.0
+Andhra Pradesh,3,Normal,3496,5.6
+Andhra Pradesh,4,Excess,1336,6.1
+Andhra Pradesh,5,Large Excess,194,0.8
+Arunachal Pradesh,2,Deficient,189,2.3
+Arunachal Pradesh,3,Normal,1109,2.3
+Arunachal Pradesh,4,Excess,340,1.9
+Arunachal Pradesh,5,Large Excess,135,2.1
+Assam,2,Deficient,997,0.0
+Assam,3,Normal,5826,1.0
+Assam,4,Excess,979,2.0
+Assam,5,Large Excess,44,0.0
+Bihar,2,Deficient,1980,2.2
+Bihar,3,Normal,6715,1.9
+Bihar,4,Excess,1560,2.0
+Bihar,5,Large Excess,240,2.0
+Chandigarh,2,Deficient,11,0.0
+Chandigarh,3,Normal,18,1.7
+Chandigarh,4,Excess,11,3.0
+Chhattisgarh,2,Deficient,537,-4.9
+Chhattisgarh,3,Normal,6246,5.0
+Chhattisgarh,4,Excess,1257,8.3
+Dadra And Nagar Haveli,2,Deficient,46,3.8
+Dadra And Nagar Haveli,3,Normal,92,-2.0
+Dadra And Nagar Haveli,4,Excess,48,-1.8
+Daman And Diu,3,Normal,7,-8.3
+Daman And Diu,4,Excess,1,-8.4
+Goa,3,Normal,61,1.3
+Goa,4,Excess,14,2.7
+Goa,5,Large Excess,6,-9.7
+Gujarat,1,Large Deficient,107,-35.9
+Gujarat,2,Deficient,2451,-3.7
+Gujarat,3,Normal,4004,8.7
+Gujarat,4,Excess,2345,7.9
+Gujarat,5,Large Excess,540,5.6
+Haryana,1,Large Deficient,28,-0.2
+Haryana,2,Deficient,828,6.0
+Haryana,3,Normal,1952,5.2
+Haryana,4,Excess,852,5.9
+Haryana,5,Large Excess,97,4.4
+Himachal Pradesh,1,Large Deficient,2,-11.7
+Himachal Pradesh,2,Deficient,791,1.0
+Himachal Pradesh,3,Normal,1533,5.5
+Himachal Pradesh,4,Excess,794,2.3
+Himachal Pradesh,5,Large Excess,97,-4.6
+Jammu And Kashmir,1,Large Deficient,11,170.5
+Jammu And Kashmir,2,Deficient,315,0.0
+Jammu And Kashmir,3,Normal,713,0.0
+Jammu And Kashmir,4,Excess,578,0.0
+Jammu And Kashmir,5,Large Excess,62,1.8
+Jharkhand,2,Deficient,379,-4.9
+Jharkhand,3,Normal,2008,1.8
+Jharkhand,4,Excess,654,6.8
+Karnataka,1,Large Deficient,64,-12.2
+Karnataka,2,Deficient,4084,-7.0
+Karnataka,3,Normal,6642,2.9
+Karnataka,4,Excess,2882,8.1
+Karnataka,5,Large Excess,492,14.6
+Kerala,2,Deficient,250,2.5
+Kerala,3,Normal,707,1.9
+Kerala,4,Excess,220,3.7
+Kerala,5,Large Excess,3,10.3
+Madhya Pradesh,1,Large Deficient,42,-17.3
+Madhya Pradesh,2,Deficient,4129,1.2
+Madhya Pradesh,3,Normal,8447,7.0
+Madhya Pradesh,4,Excess,3411,5.2
+Madhya Pradesh,5,Large Excess,420,-11.5
+Maharashtra,2,Deficient,3274,-15.7
+Maharashtra,3,Normal,7816,2.9
+Maharashtra,4,Excess,2823,9.6
+Maharashtra,5,Large Excess,221,10.6
+Manipur,1,Large Deficient,1,1.4
+Manipur,2,Deficient,155,0.0
+Manipur,3,Normal,491,3.9
+Manipur,4,Excess,413,3.9
+Manipur,5,Large Excess,51,5.5
+Meghalaya,2,Deficient,205,2.2
+Meghalaya,3,Normal,1048,0.9
+Meghalaya,4,Excess,365,0.7
+Meghalaya,5,Large Excess,52,0.3
+Mizoram,2,Deficient,155,-4.5
+Mizoram,3,Normal,499,4.7
+Mizoram,4,Excess,197,1.4
+Mizoram,5,Large Excess,188,3.5
+Nagaland,1,Large Deficient,29,-8.0
+Nagaland,2,Deficient,497,3.4
+Nagaland,3,Normal,1147,0.8
+Nagaland,4,Excess,1355,0.5
+Nagaland,5,Large Excess,170,0.0
+Odisha,2,Deficient,472,-6.7
+Odisha,3,Normal,5293,5.9
+Odisha,4,Excess,849,7.4
+Orissa,2,Deficient,443,-2.3
+Orissa,3,Normal,2958,4.8
+Orissa,4,Excess,550,7.2
+Puducherry,2,Deficient,49,-2.6
+Puducherry,3,Normal,154,0.0
+Puducherry,4,Excess,131,0.9
+Puducherry,5,Large Excess,3,24.6
+Punjab,1,Large Deficient,15,4.0
+Punjab,2,Deficient,982,5.0
+Punjab,3,Normal,1231,4.7
+Punjab,4,Excess,686,1.4
+Punjab,5,Large Excess,144,1.4
+Rajasthan,1,Large Deficient,315,-46.3
+Rajasthan,2,Deficient,2866,-5.3
+Rajasthan,3,Normal,5853,13.2
+Rajasthan,4,Excess,3301,9.7
+Rajasthan,5,Large Excess,419,5.3
+Sikkim,2,Deficient,148,3.0
+Sikkim,3,Normal,212,1.9
+Sikkim,4,Excess,136,1.2
+Sikkim,5,Large Excess,40,0.8
+Tamil Nadu,1,Large Deficient,73,-6.4
+Tamil Nadu,2,Deficient,2782,-0.4
+Tamil Nadu,3,Normal,4102,3.0
+Tamil Nadu,4,Excess,2396,3.0
+Tamil Nadu,5,Large Excess,445,1.3
+Telangana,2,Deficient,1088,-1.2
+Telangana,3,Normal,2862,11.6
+Telangana,4,Excess,1391,5.2
+Telangana,5,Large Excess,262,-3.1
+Tripura,2,Deficient,121,4.4
+Tripura,3,Normal,833,3.8
+Tripura,4,Excess,191,3.4
+Tripura,5,Large Excess,90,2.5
+Uttar Pradesh,1,Large Deficient,23,-1.3
+Uttar Pradesh,2,Deficient,5652,-0.4
+Uttar Pradesh,3,Normal,14277,3.4
+Uttar Pradesh,4,Excess,5121,5.6
+Uttar Pradesh,5,Large Excess,777,2.5
+Uttarakhand,2,Deficient,926,2.8
+Uttarakhand,3,Normal,2210,5.1
+Uttarakhand,4,Excess,793,5.9
+Uttarakhand,5,Large Excess,243,4.2
+West Bengal,2,Deficient,844,4.3
+West Bengal,3,Normal,3345,4.0
+West Bengal,4,Excess,927,2.0
+West Bengal,5,Large Excess,60,2.4
